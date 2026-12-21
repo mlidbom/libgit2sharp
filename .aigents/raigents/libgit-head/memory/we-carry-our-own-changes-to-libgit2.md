@@ -13,5 +13,6 @@ and no release fixes them.
 
 **How to apply:** what Magnus agreed to is a few small changes, each a commit of its own on top of an official release, so that
 moving to the next release, security releases above all, stays cheap. `libgit2sharp.nativebinaries` then builds from our fork
-through its submodule. Magnus means the fprojs to be nested: libgit2sharp, below it nativebinaries, below that libgit2. See
+through its submodule. Our branch is `maint/v1.9-compze`, which starts at v1.9.8: libgit2's CI runs only for `main` and
+`maint/*`, so a branch for a later release needs a name like that too. Magnus means the fprojs to be nested: libgit2sharp, below it nativebinaries, below that libgit2. See
 [[topics-on-libgit2sharps-limitations]].
