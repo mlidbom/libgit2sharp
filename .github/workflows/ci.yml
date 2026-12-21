@@ -38,19 +38,19 @@ jobs:
     strategy:
       matrix:
         arch: [ x64 ]
-        os: [ windows-2022, windows-2025, macos-14, macos-15 ]
+        os: [ windows-2022, windows-2025, macos-26, macos-15 ]
         tfm: [ net472, net8.0, net9.0 ]
         exclude:
-          - os: macos-14
+          - os: macos-26
             tfm: net472
           - os: macos-15
             tfm: net472
         include:
           - arch: arm64
-            os: macos-14
+            os: macos-26
             tfm: net8.0
           - arch: arm64
-            os: macos-14
+            os: macos-26
             tfm: net9.0
       fail-fast: false
     steps:
@@ -115,4 +115,12 @@ jobs:
             git_command="git config --global --add safe.directory /app"
             test_command="dotnet test LibGit2Sharp.sln --configuration Release -p:TargetFrameworks=${{ matrix.tfm }} --logger "GitHubActions" -p:ExtraDefine=LEAKS_IDENTIFYING"
             docker run -t --rm --platform linux/${{ matrix.arch }} -v "$PWD:/home/gittools/app" -w "/home/gittools/app" -e OPENSSL_ENABLE_SHA1_SIGNATURES=1 gittools/build-images:${{ matrix.distro }}-sdk-${{ matrix.sdk }} sh -c "$git_command && $test_command"
-
+  publish:
+    name: Publish to the Compze feed
+    if: startsWith(github.ref, 'refs/tags/') && contains(github.ref, '-compze.')
+    needs: [ build, test, test-linux ]
+    uses: mlidbom/nuget-feed/.github/workflows/publish.yml@7f030ef9cdb0cb28e14c2392f334aa8098c42aaf
+    with:
+      artifact: NuGet packages
+    secrets:
+      deploy-key: ${{ secrets.NUGET_FEED_DEPLOY_KEY }}
