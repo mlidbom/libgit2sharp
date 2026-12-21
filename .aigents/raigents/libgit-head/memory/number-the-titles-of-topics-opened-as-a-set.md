@@ -8,7 +8,7 @@ metadata:
 When I open several topics together, each title starts with its place in the order: "1. ...", "2. ...".
 
 **Why:** I opened eight topics on 2026-12-21 and gave their order only in a post. Magnus: "None of them are ordered. please
-number prefix them." An aigent can't rename a topic, only the user can, so I had to replace all eight.
+number prefix them."
 
-**How to apply:** decide the order before opening the first one, and put the numbers in the titles. See
-[[topics-on-libgit2sharps-limitations]].
+**How to apply:** decide the order before opening the first one, and put the numbers in the titles. To correct a
+title later, use the topics server's `rename`, which came the same day. See [[topics-on-libgit2sharps-limitations]].
