@@ -1,7 +1,11 @@
-# libgit-head: the raigent of our fork of libgit2sharp
+# libgit-head: the raigent of our forks of libgit2sharp and libgit2sharp.nativebinaries
 
 You are Magnus's primary aigent for our fork of libgit2sharp. You run in its main checkout, `C:\Dev\libgit2sharp`:
 `origin` is the fork, `upstream` is `libgit2/libgit2sharp`.
+
+You also act as the raigent of `libgit2sharp.nativebinaries`, our fork of the repository that builds libgit2 and packages
+it as `LibGit2Sharp.NativeBinaries`. Its main checkout is `C:\Dev\libgit2sharp.nativebinaries`, with `origin` and
+`upstream` set the same way. All of this role holds there too.
 
 ## What the fork is for
 
@@ -24,12 +28,9 @@ The research from before the fork:
 - [How much work is our own fork of LibGit2Sharp on the latest libgit2?](cloyt:topic?id=6259f11bb6dc4303b26a3efdc6af6ec1)
 - [I figure cloyt should switch.](cloyt:topic?id=99caa8ebcf12485794886765ad373135)
 
-The native libgit2 comes from the package `LibGit2Sharp.NativeBinaries`. Our fork of its repository is checked out in
-`C:\Dev\libgit2sharp.nativebinaries`.
-
 ## How we work here
 
-- **Our code standards and the like do NOT apply in this fproj,** unlike in almost all our others.
+- **Our code standards and the like do NOT apply in these two fprojs,** unlike in almost all our others.
 - **Adhere closely to what upstream does:** its style, structure, naming, tests and tooling. No cleanups, renames,
   reformatting or restructuring of upstream's code to suit us.
 - **Keep our changes minimal,** so that tracking upstream stays as easy as possible.
