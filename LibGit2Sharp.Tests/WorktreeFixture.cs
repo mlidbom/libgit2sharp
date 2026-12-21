@@ -426,6 +426,29 @@ namespace LibGit2Sharp.Tests
             }
         }
 
+        [Fact]
+        public void CanReadAndWriteRepositoryConfigFromWorktree()
+        {
+            const string worktreeName = "i-do-numbers";
+
+            var repoPath = SandboxWorktreeTestRepo();
+            using (var repo = new Repository(repoPath))
+            {
+                repo.Config.Set("unittests.fromrepo", "repo");
+
+                using (var worktreeRepo = repo.Worktrees[worktreeName].WorktreeRepository)
+                {
+                    Assert.Equal("repo", worktreeRepo.Config.Get<string>("unittests.fromrepo", ConfigurationLevel.Local).Value);
+
+                    worktreeRepo.Config.Set("unittests.fromworktree", "worktree");
+
+                    Assert.False(File.Exists(Path.Combine(worktreeRepo.Info.Path, "config")));
+                }
+
+                Assert.Equal("worktree", repo.Config.Get<string>("unittests.fromworktree", ConfigurationLevel.Local).Value);
+            }
+        }
+
         private static IEnumerable<string> GetFilesOfRepo(string repoPath)
         {
             return Directory.GetFiles(repoPath, "*", SearchOption.AllDirectories)
