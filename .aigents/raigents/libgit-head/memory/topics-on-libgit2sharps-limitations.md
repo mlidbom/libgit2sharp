@@ -1,14 +1,15 @@
 ---
 name: topics-on-libgit2sharps-limitations
-description: "Where the list of every topic on LibGit2Sharp's problems and limitations is, by problem"
+description: "Where the problems the fork is to solve are discussed, one topic each, and the older topics they come from"
 metadata:
   node_type: memory
   type: reference
   originSessionId: af2f292f-e41e-4b7a-8c05-46aaa8272a3f
-  modified: 2026-12-21T09:41:07.814Z
+  modified: 2026-12-21T09:46:26.042Z
 ---
 
-[Figuring out what needs to happen](cloyt:topic?id=22fe1597f13d45078a0d4aae4fcfe19d) links the 18 topics on
-LibGit2Sharp's problems and limitations found on 2026-12-21, grouped by problem. The fullest list of what made Cloyt keep
-`git.exe` is in
-[Are the number of git calls made reasonable?](cloyt:topic?id=0eeefe57e4ad4ef393da6530dd114f95&entry=55), entries 50–59.
+[Figuring out what needs to happen](cloyt:topic?id=22fe1597f13d45078a0d4aae4fcfe19d) is the overview. It links the 18
+older topics on LibGit2Sharp's problems and limitations, and the eight topics opened on 2026-12-21, one for each
+important issue, in the order proposed to Magnus. Their answers there decide what gets built.
+
+The base of the fork is decided: [[the-fork-starts-from-the-official-libgit2sharp]].
