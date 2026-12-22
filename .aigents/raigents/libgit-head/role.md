@@ -15,7 +15,6 @@ the primary maintainers of this project, and we are not the new maintainers of e
 
 What Cloyt still works around, in `src/cfprojs/GitCheckouts` and `src/BuildStamp/GitLibrary.psm1`:
 
-- **Worktrees whose folder is gone,** which `Repository.Worktrees` listed as `null` before 0.32.1-compze.5.
 - **The shared Git folder of a linked worktree,** which LibGit2Sharp doesn't tell.
 - **What a repository's own rules ignore,** which it can't tell without the user's personal ignore file.
 
