@@ -10,7 +10,7 @@ metadata:
 
 [Figuring out what needs to happen](cloyt:topic?id=22fe1597f13d45078a0d4aae4fcfe19d) is the overview. It links the 18
 older topics on LibGit2Sharp's problems and limitations, and the topics opened on 2026-12-21, one for each important
-issue, numbered 1 to 8 in the order proposed to Magnus. Their answers there decide what gets built. The unnumbered topics
+issue, numbered 1 to 8 in the order proposed to Magnus. Number 9 came on 2026-12-22 and can be done at any time. Their answers there decide what gets built. The unnumbered topics
 of the same names are closed: the numbered ones replaced them.
 
 The base of the fork is decided: [[the-fork-starts-from-the-official-libgit2sharp]]. How the titles are written: [[number-the-titles-of-topics-opened-as-a-set]].
