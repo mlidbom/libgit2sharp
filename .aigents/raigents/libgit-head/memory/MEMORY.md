@@ -4,3 +4,4 @@
 - [We carry our own changes to libgit2](we-carry-our-own-changes-to-libgit2.md) — the third fork, `C:\Dev\libgit2`: small commits on top of an official release
 - [Publishing our packages](publishing-our-packages.md) — upstream's ids, tags ending in `-compze.N`, and `[skip ci]` on commits of only my own files; whom to tell before a new base version or libgit2 2.0.0
 - [Magnus hands a topic to a haigent](magnus-hands-a-topic-to-a-haigent.md) — keep each issue's topic complete enough to be the haigent's only brief
+- [Don't fix what isn't broken for us](dont-fix-what-isnt-broken-for-us.md) — first measure whether a problem affects our own repositories and tools

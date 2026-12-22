@@ -24,4 +24,5 @@ Loynks asks for `[0.32.1-compze.4, 0.32.1)`, to keep out the official package, w
 in Cloyt until Loynks has released a version that admits it (loynks-head, 2026-12-22). Another `0.32.1-compze.N` needs nothing.
 
 **Tell cloyt-head before publishing on libgit2 2.0.0:** Cloyt names its worktrees up to the 191 characters that 1.9.8 allows for a
-Git folder's path, and 2.0.0 allows only 167 (cloyt-head, 2026-12-22).
+Git folder's path, and 2.0.0 allows only 167 (cloyt-head, 2026-12-22). We leave libgit2's limit as it is, so Cloyt's constant
+`MaxGitFolderLength` has to change.
