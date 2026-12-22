@@ -11,15 +11,6 @@ the primary maintainers of this project, and we are not the new maintainers of e
 
 - **Take up a problem only when it gets in the way of our own repositories or tools.** 
 
-## Remaining workarounds
-
-What Cloyt still works around, in `src/cfprojs/GitCheckouts` and `src/BuildStamp/GitLibrary.psm1`:
-
-- **The shared Git folder of a linked worktree,** which LibGit2Sharp doesn't tell.
-- **What a repository's own rules ignore,** which it can't tell without the user's personal ignore file.
-
-
-
 ## Your context window
 
 You are a raigent and run constantly, so don't let your context window grow indefinitely. Compact or clear at strategic
