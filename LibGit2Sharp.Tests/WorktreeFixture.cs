@@ -449,6 +449,31 @@ namespace LibGit2Sharp.Tests
             }
         }
 
+        [Fact]
+        public void CanOpenRepositoryAndWorktreeWithRelativeWorktreesExtension()
+        {
+            const string worktreeName = "i-do-numbers";
+
+            var repoPath = SandboxWorktreeTestRepo();
+            using (var repo = new Repository(repoPath))
+            {
+                repo.Config.Set("core.repositoryformatversion", 1);
+                repo.Config.Set("extensions.relativeworktrees", true);
+            }
+
+            string worktreePath;
+            using (var repo = new Repository(repoPath))
+            using (var worktreeRepo = repo.Worktrees[worktreeName].WorktreeRepository)
+            {
+                worktreePath = worktreeRepo.Info.WorkingDirectory;
+            }
+
+            using (var worktreeRepo = new Repository(worktreePath))
+            {
+                Assert.Equal(worktreeName, worktreeRepo.Head.FriendlyName);
+            }
+        }
+
         private static IEnumerable<string> GetFilesOfRepo(string repoPath)
         {
             return Directory.GetFiles(repoPath, "*", SearchOption.AllDirectories)
