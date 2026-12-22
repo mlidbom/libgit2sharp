@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
+using System.IO;
 using System.Text;
 
 namespace LibGit2Sharp
@@ -20,6 +21,7 @@ namespace LibGit2Sharp
         private readonly Repository parent;
         //private readonly Repository worktree;
         private readonly string name;
+        private readonly string path;
         private WorktreeLock worktreeLock;
 
         /// <summary>
@@ -28,10 +30,11 @@ namespace LibGit2Sharp
         protected Worktree()
         { }
 
-        internal Worktree(Repository repo, string name, WorktreeLock worktreeLock)
+        internal Worktree(Repository repo, string name, string path, WorktreeLock worktreeLock)
         {
             this.parent = repo;
             this.name = name;
+            this.path = path;
             this.worktreeLock = worktreeLock;
         }
 
@@ -50,6 +53,11 @@ namespace LibGit2Sharp
         public virtual string Name { get { return name; } }
 
         /// <summary>
+        /// The path of the worktree's working directory, which may no longer exist.
+        /// </summary>
+        public virtual string Path { get { return path; } }
+
+        /// <summary>
         /// The Repository representation of the worktree
         /// </summary>
         public virtual Repository WorktreeRepository { get { return new Repository(GetWorktreeHandle()); } }
@@ -63,6 +71,19 @@ namespace LibGit2Sharp
         /// Gets the reason associated with the lock
         /// </summary>
         public virtual string LockReason { get { return worktreeLock == null ? null : worktreeLock.Reason; } }
+
+        /// <summary>
+        /// A flag indicating if "git worktree list" shows the worktree as prunable: it isn't locked, and the .git in its
+        /// working directory is gone.
+        /// </summary>
+        public virtual bool IsPrunable
+        {
+            get
+            {
+                var gitLink = System.IO.Path.Combine(Path, ".git");
+                return !IsLocked && !File.Exists(gitLink) && !Directory.Exists(gitLink);
+            }
+        }
 
         /// <summary>
         /// Determines whether the specified <see cref="object"/> is equal to the current <see cref="Worktree"/>.

@@ -50,6 +50,73 @@ namespace LibGit2Sharp.Tests
         }
 
         [Fact]
+        public void CanEnumerateWorktreesWithDeletedWorkingDirectory()
+        {
+            const string worktreeName = "i-do-numbers";
+
+            var repoPath = SandboxWorktreeTestRepo();
+            using (var repo = new Repository(repoPath))
+            {
+                var path = repo.Worktrees[worktreeName].Path;
+                Directory.Delete(path, true);
+
+                Assert.Equal(new[] { worktreeName, "logo" }, repo.Worktrees.Select(w => w.Name).OrderBy(n => n, StringComparer.Ordinal));
+
+                var worktree = repo.Worktrees[worktreeName];
+                Assert.Equal(path, worktree.Path);
+                Assert.False(worktree.IsLocked);
+                Assert.Throws<RepositoryNotFoundException>(() => worktree.WorktreeRepository);
+
+                Assert.True(repo.Worktrees.Prune(worktree));
+                Assert.Null(repo.Worktrees[worktreeName]);
+            }
+        }
+
+        [Fact]
+        public void CanGetPathOfWorktree()
+        {
+            var repoPath = SandboxWorktreeTestRepo();
+            using (var repo = new Repository(repoPath))
+            {
+                foreach (var worktree in repo.Worktrees)
+                {
+                    using (var worktreeRepo = worktree.WorktreeRepository)
+                    {
+                        Assert.Equal(worktreeRepo.Info.WorkingDirectory, worktree.Path + Path.DirectorySeparatorChar);
+                    }
+                }
+
+                var path = Path.Combine(Path.GetDirectoryName(repoPath), "worktrees", "blah");
+                Assert.Equal(repo.Worktrees.Add("blah", path, false).Path, repo.Worktrees["blah"].Path);
+            }
+        }
+
+        [Fact]
+        public void CanViewPrunableStatusForWorktrees()
+        {
+            var repoPath = SandboxWorktreeTestRepo();
+            using (var repo = new Repository(repoPath))
+            {
+                var worktreeUnlocked = repo.Worktrees["i-do-numbers"];
+                Assert.False(worktreeUnlocked.IsPrunable);
+
+                // git only looks for the .git file
+                File.Delete(Path.Combine(worktreeUnlocked.Path, ".git"));
+                Assert.True(worktreeUnlocked.IsPrunable);
+
+                Directory.Delete(worktreeUnlocked.Path, true);
+                Assert.True(worktreeUnlocked.IsPrunable);
+
+                var worktreeLocked = repo.Worktrees["logo"];
+                Directory.Delete(worktreeLocked.Path, true);
+                Assert.False(worktreeLocked.IsPrunable);
+
+                worktreeLocked.Unlock();
+                Assert.True(worktreeLocked.IsPrunable);
+            }
+        }
+
+        [Fact]
         public void CanViewLockStatusForWorktrees()
         {
             var testpath = SandboxWorktreeTestRepo();

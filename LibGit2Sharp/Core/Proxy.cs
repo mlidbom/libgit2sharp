@@ -3709,6 +3709,11 @@ namespace LibGit2Sharp.Core
             return res == (int)GitErrorCode.Ok;
         }
 
+        public static unsafe FilePath git_worktree_path(WorktreeHandle worktree)
+        {
+            return NativeMethods.git_worktree_path(worktree);
+        }
+
         public static unsafe bool git_worktree_unlock(WorktreeHandle worktree)
         {
             int res = NativeMethods.git_worktree_unlock(worktree);

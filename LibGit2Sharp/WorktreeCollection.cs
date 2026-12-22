@@ -41,6 +41,7 @@ namespace LibGit2Sharp
 
                 return Lookup(name, handle => new Worktree(repo,
                     name,
+                    Proxy.git_worktree_path(handle).Native,
                     Proxy.git_worktree_is_locked(handle)));
             }
         }
@@ -71,6 +72,7 @@ namespace LibGit2Sharp
                 var worktree = new Worktree(
                       repo,
                       name,
+                      Proxy.git_worktree_path(handle).Native,
                       Proxy.git_worktree_is_locked(handle));
 
                 // switch the worktree to the target branch
@@ -102,6 +104,7 @@ namespace LibGit2Sharp
                 return new Worktree(
                    repo,
                    name,
+                   Proxy.git_worktree_path(handle).Native,
                    Proxy.git_worktree_is_locked(handle));
             }
         }
@@ -146,7 +149,7 @@ namespace LibGit2Sharp
         {
             using (var handle = Proxy.git_worktree_lookup(repo.Handle, name))
             {
-                if (handle != null && Proxy.git_worktree_validate(handle))
+                if (handle != null)
                 {
                     return selector(handle);
                 }
@@ -167,7 +170,7 @@ namespace LibGit2Sharp
         public virtual IEnumerator<Worktree> GetEnumerator()
         {
             return Proxy.git_worktree_list(repo.Handle)
-                .Select(n => Lookup(n, handle => new Worktree(repo, n, Proxy.git_worktree_is_locked(handle))))
+                .Select(n => Lookup(n, handle => new Worktree(repo, n, Proxy.git_worktree_path(handle).Native, Proxy.git_worktree_is_locked(handle))))
                 .GetEnumerator();
         }
 
