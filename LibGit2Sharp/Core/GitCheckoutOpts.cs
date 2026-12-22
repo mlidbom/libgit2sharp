@@ -7,14 +7,14 @@ namespace LibGit2Sharp.Core
     internal enum CheckoutStrategy
     {
         /// <summary>
-        /// Default is a dry run, no actual updates.
+        /// Default is to allow safe updates that cannot overwrite uncommited data.
         /// </summary>
-        GIT_CHECKOUT_NONE = 0,
+        GIT_CHECKOUT_SAFE = 0,
 
         /// <summary>
-        /// Allow safe updates that cannot overwrite uncommited data.
+        /// Do not do a checkout and do not fire callbacks.
         /// </summary>
-        GIT_CHECKOUT_SAFE = (1 << 0),
+        GIT_CHECKOUT_NONE = (1 << 30),
 
         /// <summary>
         /// Allow update of entries in working dir that are modified from HEAD.

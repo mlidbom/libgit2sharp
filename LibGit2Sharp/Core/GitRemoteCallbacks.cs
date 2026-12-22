@@ -38,5 +38,7 @@ namespace LibGit2Sharp.Core
         internal IntPtr payload;
 
         internal NativeMethods.url_resolve_callback resolve_url;
+
+        private IntPtr padding2; // TODO: add update_refs
     }
 }
