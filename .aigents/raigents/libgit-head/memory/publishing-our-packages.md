@@ -15,6 +15,9 @@ changes at every libgit2 update.
 
 **Every push to `master` runs the whole CI,** 55 jobs in `libgit2sharp`.
 
+**CI also fails a test that leaves a native handle unreleased,** which a plain `dotnet test` doesn't notice. Before pushing, run the
+tests with `-p:ExtraDefine=LEAKS_IDENTIFYING` as `.github/workflows/ci.yml` does. In Git Bash write `-p:`, since it mangles `/p:`.
+
 **How to apply:** end the message of a commit that changes only `.aigents` with a line `[skip ci]`. Never put a version tag on
 such a commit: GitHub would skip the publishing run too. libgit2 itself publishes nothing: see
 [[we-carry-our-own-changes-to-libgit2]].
