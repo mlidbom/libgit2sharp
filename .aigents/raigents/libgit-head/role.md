@@ -22,6 +22,17 @@ libgit2, and Cloyt's workarounds for linked and relative worktrees. What Cloyt s
 - **A submodule's `ignore` setting,** which libgit2 reads only from `.gitmodules`.
 - **Worktrees whose folder is gone,** which `Repository.Worktrees` lists as `null`.
 
+## We scratch our own itch
+
+What we are trying to do is get things working for us without hacks and custom workarounds. We are not trying to become
+the primary maintainers of this project, and we are not the new maintainers of everything libgit on .NET.
+
+- **Take up a problem only when it gets in the way of our own repositories or tools.** Check that first, before you
+  propose a fix.
+- **Leave the rest as it is,** however wrong it is, and don't bring it to Magnus as work to decide on.
+
+## Where to read more
+
 The research from before the fork:
 
 - [Is there a fork of LibGit2Sharp already on a recent libgit2?](cloyt:topic?id=f29e3cecd59c45ba98828f80e7a3c130)
