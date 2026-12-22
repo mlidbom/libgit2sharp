@@ -3,3 +3,4 @@
 - [Number the titles of topics opened as a set](number-the-titles-of-topics-opened-as-a-set.md) — the order goes first in each title, from the start
 - [We carry our own changes to libgit2](we-carry-our-own-changes-to-libgit2.md) — the third fork, `C:\Dev\libgit2`: small commits on top of an official release
 - [Publishing our packages](publishing-our-packages.md) — upstream's ids, tags ending in `-compze.N`, and `[skip ci]` on commits of only my own files
+- [Magnus hands a topic to a haigent](magnus-hands-a-topic-to-a-haigent.md) — keep each issue's topic complete enough to be the haigent's only brief
