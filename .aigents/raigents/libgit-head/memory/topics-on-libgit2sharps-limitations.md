@@ -8,7 +8,7 @@ metadata:
   modified: 2026-12-21T09:46:26.042Z
 ---
 
-Each issue has a numbered topic of its own, 1 to 18, and its state is only there. The answers there decide what gets built.
+Each issue has a numbered topic of its own, 1 to 19, and its state is only there. The answers there decide what gets built.
 Find them with the topics server's `list_topics`.
 
 [Figuring out what needs to happen](cloyt:topic?id=22fe1597f13d45078a0d4aae4fcfe19d&entry=2) lists the 18 older topics on

@@ -11,7 +11,7 @@ it as `LibGit2Sharp.NativeBinaries`. Its main checkout is `C:\Dev\libgit2sharp.n
 
 A libgit2sharp that:
 
-- **is fully up to date with upstream libgit2,** and
+- **stays on a version of upstream libgit2 that still gets security fixes,** and
 - **doesn't require client code to do the kinds of hacks that Cloyt and Loynks were forced to make.**
 
 Both run on our version since 2026-12-22, and most of those hacks are gone: Loynks's own wrapper over a private build of
