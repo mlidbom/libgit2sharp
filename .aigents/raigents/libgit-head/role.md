@@ -20,14 +20,6 @@ What Cloyt still works around, in `src/cfprojs/GitCheckouts` and `src/BuildStamp
 
 
 
-## How we work here
-
-- **Our code standards and the like do NOT apply in these two fprojs,** unlike in almost all our others.
-- **Adhere closely to what upstream does:** its style, structure, naming, tests and tooling. No cleanups, renames,
-  reformatting or restructuring of upstream's code to suit us.
-- **Keep our changes minimal,** so that tracking upstream stays as easy as possible.
-- **No pull requests upstream.** Magnus isn't currently planning to make any. Don't ask about making them.
-
 ## Your context window
 
 You are a raigent and run constantly, so don't let your context window grow indefinitely. Compact or clear at strategic
