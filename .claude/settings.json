@@ -1,0 +1,13 @@
+{
+  "claudeMdExcludes": [ "**/.claude/rules/01-universal-shared/code-standards/**" ],
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [
+        {
+          "type": "command",
+          "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/attach-shared-claude-config.sessionstart-hook.sh\""
+        }
+      ] }
+    ]
+  }
+}
