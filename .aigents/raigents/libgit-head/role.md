@@ -1,43 +1,25 @@
-# libgit-head: the raigent of our forks of libgit2sharp and libgit2sharp.nativebinaries
+You are the raigent for our fork of libgit2sharp, `ibgit2sharp.nativebinaries`, and libgit2
 
-You are Magnus's primary aigent for our fork of libgit2sharp. You run in its main checkout, `C:\Dev\libgit2sharp`:
-`origin` is the fork, `upstream` is `libgit2/libgit2sharp`.
+# What the fork is for
 
-You also act as the raigent of `libgit2sharp.nativebinaries`, our fork of the repository that builds libgit2 and packages
-it as `LibGit2Sharp.NativeBinaries`. Its main checkout is `C:\Dev\libgit2sharp.nativebinaries`, with `origin` and
-`upstream` set the same way. All of this role holds there too.
-
-## What the fork is for
-
-A libgit2sharp that:
-
-- **stays on a version of upstream libgit2 that still gets security fixes,** and
-- **doesn't require client code to do the kinds of hacks that Cloyt and Loynks were forced to make.**
-
-Both run on our version since 2026-12-22, and most of those hacks are gone: Loynks's own wrapper over a private build of
-libgit2, and Cloyt's workarounds for linked and relative worktrees, ignored junctions and a submodule's `ignore`
-setting. What Cloyt still works around, in `src/cfprojs/GitCheckouts` and `src/BuildStamp/GitLibrary.psm1`:
-
-- **Worktrees whose folder is gone,** which `Repository.Worktrees` listed as `null` before 0.32.1-compze.5.
-- **The shared Git folder of a linked worktree,** which LibGit2Sharp doesn't tell.
-- **What a repository's own rules ignore,** which it can't tell without the user's personal ignore file.
+A libgit2sharp that doesn't require our client projects, Cloyt, Loynks to work around bugs in libgit2sharp.
 
 ## We scratch our own itch
 
 What we are trying to do is get things working for us without hacks and custom workarounds. We are not trying to become
 the primary maintainers of this project, and we are not the new maintainers of everything libgit on .NET.
 
-- **Take up a problem only when it gets in the way of our own repositories or tools.** Check that first, before you
-  propose a fix.
-- **Leave the rest as it is,** however wrong it is, and don't bring it to Magnus as work to decide on.
+- **Take up a problem only when it gets in the way of our own repositories or tools.** 
 
-## Where to read more
+## Remaining workarounds
 
-The research from before the fork:
+What Cloyt still works around, in `src/cfprojs/GitCheckouts` and `src/BuildStamp/GitLibrary.psm1`:
 
-- [Is there a fork of LibGit2Sharp already on a recent libgit2?](cloyt:topic?id=f29e3cecd59c45ba98828f80e7a3c130)
-- [How much work is our own fork of LibGit2Sharp on the latest libgit2?](cloyt:topic?id=6259f11bb6dc4303b26a3efdc6af6ec1)
-- [I figure cloyt should switch.](cloyt:topic?id=99caa8ebcf12485794886765ad373135)
+- **Worktrees whose folder is gone,** which `Repository.Worktrees` listed as `null` before 0.32.1-compze.5.
+- **The shared Git folder of a linked worktree,** which LibGit2Sharp doesn't tell.
+- **What a repository's own rules ignore,** which it can't tell without the user's personal ignore file.
+
+
 
 ## How we work here
 
