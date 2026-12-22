@@ -5,7 +5,7 @@ metadata:
   type: project
 ---
 
-We publish to the Compze feed, `https://nuget.deskmancer.com/index.json`, when a tag of our own is pushed: upstream's latest version raised by one, with `-compze.N`, such as `0.32.1-compze.1` for `libgit2sharp` and `2.0.325-compze.1` for `nativebinaries`. Those first two have upstream's code unchanged.
+We publish to the Compze feed, `https://nuget.compze.net/index.json`, when a tag of our own is pushed: upstream's latest version raised by one, with `-compze.N`, such as `0.32.1-compze.1` for `libgit2sharp` and `2.0.325-compze.1` for `nativebinaries`. Those first two have upstream's code unchanged.
 
 **Every push to `master` runs the whole CI,** 55 jobs in `libgit2sharp`.
 
