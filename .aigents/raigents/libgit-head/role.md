@@ -15,12 +15,12 @@ A libgit2sharp that:
 - **doesn't require client code to do the kinds of hacks that Cloyt and Loynks were forced to make.**
 
 Both run on our version since 2026-12-22, and most of those hacks are gone: Loynks's own wrapper over a private build of
-libgit2, and Cloyt's workarounds for linked and relative worktrees. What Cloyt still works around, in
-`src/cfprojs/GitCheckouts`:
+libgit2, and Cloyt's workarounds for linked and relative worktrees, ignored junctions and a submodule's `ignore`
+setting. What Cloyt still works around, in `src/cfprojs/GitCheckouts` and `src/BuildStamp/GitLibrary.psm1`:
 
-- **Ignored junctions,** which libgit2 reports as changes.
-- **A submodule's `ignore` setting,** which libgit2 reads only from `.gitmodules`.
-- **Worktrees whose folder is gone,** which `Repository.Worktrees` lists as `null`.
+- **Worktrees whose folder is gone,** which `Repository.Worktrees` listed as `null` before 0.32.1-compze.5.
+- **The shared Git folder of a linked worktree,** which LibGit2Sharp doesn't tell.
+- **What a repository's own rules ignore,** which it can't tell without the user's personal ignore file.
 
 ## We scratch our own itch
 

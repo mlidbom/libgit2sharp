@@ -6,3 +6,4 @@
 - [Magnus hands a topic to a haigent](magnus-hands-a-topic-to-a-haigent.md) — keep each issue's topic complete enough to be the haigent's only brief
 - [Don't fix what isn't broken for us](dont-fix-what-isnt-broken-for-us.md) — first measure whether a problem affects our own repositories and tools
 - [Magnus closes the topics](magnus-closes-the-topics.md) — a question isn't a decision: answer, recommend, and leave the topic open
+- [One decision per topic](one-decision-per-topic.md) — Magnus doesn't decide on batches: a topic for each issue, with one question
