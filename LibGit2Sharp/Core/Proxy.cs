@@ -2589,6 +2589,11 @@ namespace LibGit2Sharp.Core
             Ensure.ZeroResult(res);
         }
 
+        public static unsafe FilePath git_repository_commondir(RepositoryHandle repo)
+        {
+            return NativeMethods.git_repository_commondir(repo);
+        }
+
         public static unsafe FilePath git_repository_path(RepositoryHandle repo)
         {
             return NativeMethods.git_repository_path(repo);

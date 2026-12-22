@@ -92,6 +92,25 @@ namespace LibGit2Sharp.Tests
         }
 
         [Fact]
+        public void CanGetCommonDirectoryOfRepositoryAndWorktrees()
+        {
+            var repoPath = SandboxWorktreeTestRepo();
+            using (var repo = new Repository(repoPath))
+            {
+                Assert.Equal(repo.Info.Path, repo.Info.CommonDirectory);
+
+                foreach (var worktree in repo.Worktrees)
+                {
+                    using (var worktreeRepo = worktree.WorktreeRepository)
+                    {
+                        Assert.NotEqual(repo.Info.Path, worktreeRepo.Info.Path);
+                        Assert.Equal(repo.Info.Path, worktreeRepo.Info.CommonDirectory);
+                    }
+                }
+            }
+        }
+
+        [Fact]
         public void CanViewPrunableStatusForWorktrees()
         {
             var repoPath = SandboxWorktreeTestRepo();

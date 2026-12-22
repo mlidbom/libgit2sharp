@@ -321,6 +321,7 @@ namespace LibGit2Sharp.Tests
             using (var repo = new Repository(path))
             {
                 Assert.NotNull(repo.Info.Path);
+                Assert.Equal(repo.Info.Path, repo.Info.CommonDirectory);
                 Assert.Null(repo.Info.WorkingDirectory);
                 Assert.True(repo.Info.IsBare);
                 Assert.False(repo.Info.IsHeadDetached);
@@ -684,6 +685,7 @@ namespace LibGit2Sharp.Tests
             {
                 Assert.True(repo.Info.IsBare);
                 Assert.Null(repo.Info.Path);
+                Assert.Null(repo.Info.CommonDirectory);
                 Assert.Null(repo.Info.WorkingDirectory);
 
                 Assert.Throws<BareRepositoryException>(() => { var idx = repo.Index; });

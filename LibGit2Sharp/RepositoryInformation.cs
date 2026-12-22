@@ -21,9 +21,11 @@ namespace LibGit2Sharp
             IsBare = isBare;
 
             FilePath path = Proxy.git_repository_path(repo.Handle);
+            FilePath commonDirectoryPath = Proxy.git_repository_commondir(repo.Handle);
             FilePath workingDirectoryPath = Proxy.git_repository_workdir(repo.Handle);
 
             Path = path == null ? null : path.Native;
+            CommonDirectory = commonDirectoryPath == null ? null : commonDirectoryPath.Native;
             WorkingDirectory = workingDirectoryPath == null ? null : workingDirectoryPath.Native;
             IsShallow = Proxy.git_repository_is_shallow(repo.Handle);
         }
@@ -32,6 +34,15 @@ namespace LibGit2Sharp
         /// Gets the normalized path to the git repository.
         /// </summary>
         public virtual string Path { get; private set; }
+
+        /// <summary>
+        /// Gets the normalized path to the git directory shared by the repository and its linked worktrees.
+        /// <para>
+        ///   If the repository is a linked worktree, this is the git directory of its main repository.
+        ///   Otherwise, it is the same as <see cref="Path"/>.
+        /// </para>
+        /// </summary>
+        public virtual string CommonDirectory { get; private set; }
 
         /// <summary>
         /// Gets the normalized path to the working directory.
