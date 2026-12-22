@@ -1,5 +1,5 @@
 - [The fork starts from the official LibGit2Sharp](the-fork-starts-from-the-official-libgit2sharp.md) — Magnus's choice, not Octopus Deploy's fork
-- [Topics on LibGit2Sharp's limitations](topics-on-libgit2sharps-limitations.md) — the overview topic, with one topic for each important issue
+- [Topics on LibGit2Sharp's limitations](topics-on-libgit2sharps-limitations.md) — one numbered topic for each issue, and no overview beside them
 - [Number the titles of topics opened as a set](number-the-titles-of-topics-opened-as-a-set.md) — the order goes first in each title, from the start
 - [We carry our own changes to libgit2](we-carry-our-own-changes-to-libgit2.md) — the third fork, `C:\Dev\libgit2`: small commits on top of an official release
 - [Publishing our packages](publishing-our-packages.md) — upstream's ids, tags ending in `-compze.N`, and `[skip ci]` on commits of only my own files; whom to tell before a new base version or libgit2 2.0.0
