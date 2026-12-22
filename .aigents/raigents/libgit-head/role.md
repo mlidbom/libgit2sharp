@@ -14,13 +14,13 @@ A libgit2sharp that:
 - **is fully up to date with upstream libgit2,** and
 - **doesn't require client code to do the kinds of hacks that Cloyt and Loynks were forced to make.**
 
-Those hacks, as of 2026-12-21:
+Both run on our version since 2026-12-22, and most of those hacks are gone: Loynks's own wrapper over a private build of
+libgit2, and Cloyt's workarounds for linked and relative worktrees. What Cloyt still works around, in
+`src/cfprojs/GitCheckouts`:
 
-- **Loynks:** a wrapper of its own over a private build of libgit2, in `src/Loynks.Git`, because the official
-  LibGit2Sharp can't open a repository that uses relative worktrees.
-- **Cloyt,** in `src/cfprojs/GitCheckouts`: it registers the `relativeworktrees` extension itself, reads a linked
-  worktree's configuration itself and bans the LibGit2Sharp members that read it wrong, and works around ignored
-  junctions and a submodule's `ignore` setting.
+- **Ignored junctions,** which libgit2 reports as changes.
+- **A submodule's `ignore` setting,** which libgit2 reads only from `.gitmodules`.
+- **Worktrees whose folder is gone,** which `Repository.Worktrees` lists as `null`.
 
 The research from before the fork:
 
