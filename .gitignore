@@ -41,3 +41,6 @@ _NCrunch_LibGit2Sharp/
 artifacts/
 worktree.playlist
 /.claude-shared
+
+# Backups that resolving a merge conflict leaves
+*.orig
