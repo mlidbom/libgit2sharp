@@ -1,5 +1,4 @@
 {
-  "claudeMdExcludes": [ "**/.claude/rules/01-universal-shared/code-standards/**" ],
   "hooks": {
     "SessionStart": [
       { "hooks": [

@@ -6,5 +6,4 @@
 
 # The shared Claude config
 .claude/*.sh text eol=lf
-.claude/rules/01-universal-shared symlink=dir
 .claude/skills/shared-* symlink=dir
